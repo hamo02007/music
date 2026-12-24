@@ -1,0 +1,26 @@
+plugins { id 'com.android.application' }
+android {
+  namespace 'com.m7mdov.musicy'
+  compileSdk 34
+  defaultConfig {
+    applicationId 'com.m7mdov.musicy'
+    minSdk 24
+    targetSdk 34
+    versionCode 1
+    versionName '1.0'
+  }
+  signingConfigs {
+    musicy {
+      storeFile file('musicy.keystore')
+      storePassword 'musicy2026'
+      keyAlias 'musicy'
+      keyPassword 'musicy2026'
+    }
+  }
+  buildTypes {
+    release { minifyEnabled false; signingConfig signingConfigs.musicy }
+    debug { signingConfig signingConfigs.musicy }
+  }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+  lint { abortOnError false; checkReleaseBuilds false }
+}

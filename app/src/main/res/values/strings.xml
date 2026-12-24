@@ -1,0 +1,5 @@
+<resources>
+  <string name="app_name">Musicy</string>
+  <string name="widget_small">Musicy صغير</string>
+  <string name="widget_wide">Musicy شريط</string>
+</resources>

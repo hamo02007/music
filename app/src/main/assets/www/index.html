@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="color-scheme" content="light dark">
+<title>Musicy</title>
+<link rel="icon" href="icon.png">
+<script>
+/* Apply saved appearance before the first frame (no colour flash). */
+(function(){try{var p=JSON.parse(localStorage.getItem('musicy.prefs')||'{}');var d=document.documentElement;
+var t=p.theme||'system';if(t==='system')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+d.setAttribute('data-theme',t);d.setAttribute('data-accent',p.accent||'red');d.style.setProperty('--fs',p.fs||1);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app"></div>
+<script src="js/util.js"></script>
+<script src="js/store.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/library.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/pages.js"></script>
+<script src="js/radio.js"></script>
+<script src="js/nowplaying.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
