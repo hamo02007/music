@@ -1,0 +1,41 @@
+name: Build APK
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Bundle Arabic font (IBM Plex Sans Arabic)
+        continue-on-error: true
+        run: |
+          mkdir -p app/src/main/assets/www/fonts
+          for w in Regular Medium SemiBold Bold; do
+            curl -fsSL -o app/src/main/assets/www/fonts/IBMPlexSansArabic-$w.ttf \
+              "https://github.com/google/fonts/raw/main/ofl/ibmplexsansarabic/IBMPlexSansArabic-$w.ttf" || echo "font $w skipped"
+          done
+          ls -la app/src/main/assets/www/fonts
+      - name: Build
+        run: gradle --no-daemon assembleRelease
+      - name: Rename
+        run: cp app/build/outputs/apk/release/app-release.apk Musicy.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Musicy-apk
+          path: Musicy.apk
+      - name: Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: Musicy build ${{ github.run_number }}
+          files: Musicy.apk
